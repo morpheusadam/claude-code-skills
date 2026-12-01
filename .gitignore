@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local config
+.env
+.env.*
+*.local.json
+
+# Generated output
+out/
+output/
+outputs/
+renders/
+*.mp4
+*.wav
+*.pdf
+pkgpdf_*/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

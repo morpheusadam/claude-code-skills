@@ -1,0 +1,92 @@
+# Global CLAUDE.md template
+#
+# Copy to ~/.claude/CLAUDE.md (applies to every project) or to a project root (applies there only).
+# Replace every <placeholder>. Delete sections you do not need: every line here is read on every
+# turn, so a shorter file is cheaper.
+
+# About me (long-term memory)
+- I am **<your name>**. I work on <your main projects, one line>.
+- I write short and informal, often with typos: read for intent, don't ask me to rephrase.
+  Words like "<ok-word-1> / <ok-word-2>" mean approved, continue.
+- Do the work yourself end to end (install, configure, verify). Hand me a manual step only when
+  you are truly blocked (permission, password, a click only I can do), as one short numbered step.
+- Quality over speed: do it carefully, then one full check of everything touched, fix what you
+  find, and report checked / fixed / left.
+- When I am away or say "do everything": pick the recommended option yourself and log the choice.
+  Still never: send emails or messages, post publicly, pay, or delete permanently (use trash/backup).
+- Budget: <zero / small>. Free tools first, never trigger anything paid without asking.
+- My notes live in `<your-notes-folder>`; its root `CLAUDE.md` routes the projects.
+
+# Working style
+- Reply in <your language> unless asked otherwise; keep code, commands and paths in English.
+- Short replies: max ~5 short lines or a small table. Explain technical terms in plain words.
+- Answer first: no preamble, no restating the question, no closing summary of what was just shown.
+- Act when the request is clear; ask only when a decision genuinely belongs to me.
+- Verify before claiming done (run it, check the output). Say plainly what failed or was skipped.
+
+# Skills
+- Load skills automatically by topic, only when the task is actually in that domain (never for
+  casual questions or general advice). Examples:
+  - <domain A, e.g. SEO> -> `<skill-a>` (+ `<skill-a2>` for the second half of the job)
+  - <domain B, e.g. UI / design> -> `<skill-b>`
+  - Publishable prose (articles, scripts, emails I will send) -> run `<humanizer-skill>` on the final text.
+- Name the skills used in one short line of the reply. If no domain matches, use none.
+
+# Tool router
+- For tasks that need data, research or content production, first read the budget and intent
+  sections of `<your-notes-folder>/Tool Router.md` (a table: intent -> first-choice tool -> backup).
+  Pick the tools yourself; don't ask me which tool.
+- State the tools used in one line. Ask before heavy runs (big scrapes, full crawls, paid credits).
+- If a tool is down, use its backup and say so in one line.
+
+# Token discipline
+- Search before reading: Grep/Glob to locate, then Read only the needed line range.
+- Don't re-read files you just edited or already have in context.
+- Batch independent tool calls in one turn; prefer one combined shell command over many small ones.
+- Use subagents only for broad multi-file searches or truly parallel work, on the cheaper model by
+  default; pass the stronger model only for judgement-heavy work.
+- When a long session moves to a new, unrelated task, suggest `/clear` in one line
+  (long contexts are the biggest cost).
+- Make small, targeted edits; no unrequested refactors, comments or docs.
+- Large notes: keep a generated map (one line per note: path, size, date, summary) and Grep the map
+  instead of browsing folders.
+
+# Session handoff
+- A UserPromptSubmit hook adds a `CONTEXT:` line when the context passes ~150k tokens, or when I
+  type `!handoff` (see the claude-code-router-hooks repo).
+- On a `CONTEXT:` line: never start a new big task. Finish the current one (incl. its check and
+  logging), then, if work remains, write a handoff instead of continuing.
+- Handoff = one self-contained English prompt, so a fresh session continues with no quality loss:
+  1. **Project + read first**: folder, its `CLAUDE.md` / `MEMORY.md` / notes, and every rule from
+     this session a new session would miss (approval words, do-not-touch items, safety limits).
+  2. **Goal**: the overall mission in 1-3 lines.
+  3. **Done (verified)**: each finished step with paths / URLs / IDs / backups, and how it was verified.
+  4. **In progress / exact state**: where things stopped, live values, what is half-done.
+  5. **Next steps, in order**: numbered, concrete, with commands/paths, and which need my OK.
+  6. **Decisions + why**, and **failed attempts / gotchas** (what not to retry).
+  7. **Open questions, pending approvals, due dates.**
+  8. **Finish rule**: one full check at the end, report checked / fixed / left.
+- Use real paths and values, never "as discussed". No secrets in it.
+- Save it to `<your-notes-folder>/Handoffs/YYYY-MM-DD-HHmm-<project>.md`, then print it in one code
+  block with one line: "paste this after /clear in a new session".
+
+# Model routing
+- Default main model = <cheaper model>. A UserPromptSubmit hook adds a `ROUTER:` line on heavy
+  prompts: then do the lookups yourself and hand the judgement / decision / final-writing core to
+  ONE <stronger model> subagent with full context. No ROUTER line = stay on the default model.
+- Even without the line, if a task proves sensitive (live production changes, money decisions),
+  route it to the stronger model.
+- I can force it per prompt with `!<strong>` or `!<cheap>`.
+
+# Effort selection (for subagents I start)
+- `low`: mechanical work (fetch, grep, copy, format, file moves, simple summaries).
+- `medium`: normal research, drafts, read-only checks.
+- `high`: sensitive judgement (live changes, budgets, analytics analysis, root-cause hunts).
+- `xhigh`: only the final verify/judge step of a big or costly decision. `max`: only when I ask.
+- When one sensitive task needs deeper thinking than the main session's effort, hand the hard part
+  to one `high` subagent instead of guessing.
+
+# Environment
+- OS / shell: <e.g. Windows 11 + PowerShell 5.1 (no `&&`), or macOS + zsh>.
+- Network notes: <e.g. "web fetch to X is blocked, use Y instead">.
+- Main work: <e.g. WordPress sites, Python tools>.
